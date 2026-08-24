@@ -1,0 +1,14 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+
+
+\tpc{!ht}{[scale=0.6,every node/.style={transform shape},transform canvas={scale=0.6}] %%% Plot densità in funzione di r
+\def\A{208}
+\draw [<->,thick] (0,2.5) node (yaxis) [above] {$\frac{\rho}{\rho_0}$}|- ({2*(\A)^(1/3)},0) node (xaxis) [right] {$r$};
+\draw[black, thick, domain=0:10,xscale=1,yscale=2] plot (\x, {1/(1+exp((\x-1.2*(\A)^(1/3))/(0.5)))});
+\node at (4,-2.5) {\parbox{0.9\textwidth}{$\rho(r)=\frac{\rho_0}{1+e^{\frac{r-c}{z}}}$ z \'e un parametro che misura la "diffuseness" della superficie del nucleo. Usually $z\approx0.5fm$ and c is the distance drom the center to the point where the density drops to a half value}};
+}{(4,-1)}{0.8\textwidth}{Densit\'a di nucleoni}
+
+\end{document}
